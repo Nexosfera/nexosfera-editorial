@@ -939,8 +939,27 @@
                 <input type="text" id="par-cad-nome" required placeholder="Ex.: Prof. Dr. Fulano de Tal">
               </div>
               <div class="field">
+                <label>Titulação Acadêmica <span class="req">*</span></label>
+                <select id="par-cad-titulacao" required>
+                  <option value="">Selecione sua titulação...</option>
+                  <option value="Pós-Doutor(a)">Pós-Doutor(a)</option>
+                  <option value="Doutor(a)">Doutor(a)</option>
+                  <option value="Mestre">Mestre</option>
+                  <option value="Especialista">Especialista</option>
+                  <option value="Graduado(a)">Graduado(a)</option>
+                </select>
+              </div>
+              <div class="field">
                 <label>Afiliação Institucional (evita conflito de interesse) <span class="req">*</span></label>
                 <input type="text" id="par-cad-afil" required placeholder="Ex.: UESPI, UFPI, IFPI, UFRJ...">
+              </div>
+              <div class="field">
+                <label>E-mail Preferencial de Contato <span class="req">*</span></label>
+                <input type="email" id="par-cad-email-contato" required placeholder="Onde deseja receber convites e comunicados">
+              </div>
+              <div class="field col-span-2">
+                <label>Link do Currículo Lattes</label>
+                <input type="text" id="par-cad-lattes" placeholder="Ex.: http://lattes.cnpq.br/0000000000000000">
               </div>
             </div>
             <div class="field">
@@ -1052,8 +1071,29 @@
                   <input type="email" id="ed-par-email" required placeholder="fulano@gmail.com">
                 </div>
                 <div class="field">
-                  <label>Afiliação Institucional</label>
-                  <input type="text" id="ed-par-afil" placeholder="Ex.: UESPI, UFPI, IFPI...">
+                  <label>E-mail Preferencial de Contato</label>
+                  <input type="email" id="ed-par-email-contato" placeholder="Se diferente do e-mail Google">
+                </div>
+                <div class="form-grid" style="margin-bottom:14px;">
+                  <div class="field">
+                    <label>Titulação</label>
+                    <select id="ed-par-titulacao">
+                      <option value="">Selecione...</option>
+                      <option value="Pós-Doutor(a)">Pós-Doutor(a)</option>
+                      <option value="Doutor(a)">Doutor(a)</option>
+                      <option value="Mestre">Mestre</option>
+                      <option value="Especialista">Especialista</option>
+                      <option value="Graduado(a)">Graduado(a)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Afiliação Institucional</label>
+                    <input type="text" id="ed-par-afil" placeholder="Ex.: UESPI, UFPI, IFPI...">
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Link do Currículo Lattes</label>
+                  <input type="text" id="ed-par-lattes" placeholder="http://lattes.cnpq.br/...">
                 </div>
                 <div class="field">
                   <label>Áreas Temáticas (múltiplas)</label>
@@ -1080,23 +1120,46 @@
 
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-              <h3 style="margin:0;">Banco de Pareceristas</h3>
-              <div class="btn-row">
-                <select id="filtro-status-par" onchange="renderizarTabelaPareceristas()" style="width:auto;">
+              <h3 style="margin:0;">Banco de Pareceristas <span id="contador-pareceristas" class="sub-meta" style="font-weight:500;"></span></h3>
+              <button type="button" class="btn btn-success btn-sm" onclick="exportarPareceristasCSV()">📊 Exportar Pareceristas (CSV)</button>
+            </div>
+            <div class="form-grid" style="margin-bottom:14px;">
+              <div class="field">
+                <label>Filtrar por Área Temática</label>
+                <select id="filtro-area-par" onchange="renderizarTabelaPareceristas()"></select>
+              </div>
+              <div class="field">
+                <label>Filtrar por Titulação</label>
+                <select id="filtro-titulacao-par" onchange="renderizarTabelaPareceristas()">
+                  <option value="TODOS">Todas as titulações</option>
+                  <option value="Pós-Doutor(a)">Pós-Doutor(a)</option>
+                  <option value="Doutor(a)">Doutor(a)</option>
+                  <option value="Mestre">Mestre</option>
+                  <option value="Especialista">Especialista</option>
+                  <option value="Graduado(a)">Graduado(a)</option>
+                  <option value="SEM_TITULACAO">Não informada</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Filtrar por Status</label>
+                <select id="filtro-status-par" onchange="renderizarTabelaPareceristas()">
                   <option value="TODOS">Todos os status</option>
                   <option value="Ativo">Ativos</option>
                   <option value="Pendente de Área">Pendente de Área</option>
                   <option value="Inativo">Inativos</option>
                 </select>
-                <input type="text" id="busca-par" oninput="renderizarTabelaPareceristas()" placeholder="Buscar nome, e-mail ou área..." style="width:230px;">
+              </div>
+              <div class="field">
+                <label>Buscar (Nome, E-mail, Afiliação ou Área)</label>
+                <input type="text" id="busca-par" oninput="renderizarTabelaPareceristas()" placeholder="Digite para filtrar...">
               </div>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Parecerista</th>
-                    <th>Afiliação</th>
+                    <th>Parecerista / Contato</th>
+                    <th>Titulação &amp; Afiliação</th>
                     <th>Áreas Temáticas</th>
                     <th>Status</th>
                     <th>Rodízio</th>
@@ -1501,6 +1564,18 @@
         html += '</optgroup>';
       });
       sel.innerHTML = html;
+      const selFiltro = document.getElementById('filtro-area-par');
+      if (selFiltro) {
+        let htmlFiltro = '<option value="TODOS">Todas as áreas temáticas</option>';
+        GRUPOS_AREAS.forEach(g => {
+          const itensF = g.itens.filter(i => i !== 'Outros');
+          if (!itensF.length) return;
+          htmlFiltro += `<optgroup label="${escHTML(g.grupo)}">`;
+          itensF.forEach(item => { htmlFiltro += `<option value="${escHTML(item)}">${escHTML(item)}</option>`; });
+          htmlFiltro += '</optgroup>';
+        });
+        selFiltro.innerHTML = htmlFiltro;
+      }
     }
 
     function popularChecklistAreas(containerId, inputName) {
@@ -1762,7 +1837,10 @@
 
       const p = sessaoGoogle.parecerista;
       document.getElementById('par-cad-nome').value = (p && p.nome) ? p.nome : sessaoGoogle.usuario.nome;
+      document.getElementById('par-cad-titulacao').value = (p && p.titulacao) ? p.titulacao : '';
       document.getElementById('par-cad-afil').value = (p && p.afiliacao) ? p.afiliacao : '';
+      document.getElementById('par-cad-email-contato').value = (p && p.emailContato) ? p.emailContato : sessaoGoogle.usuario.email;
+      document.getElementById('par-cad-lattes').value = (p && p.lattesUrl) ? p.lattesUrl : '';
 
       const areasAtuais = p ? String(p.areas || '').split(/[,;]+/).map(s => s.trim()) : [];
       document.querySelectorAll('input[name="par-cad-area"]').forEach(chk => {
@@ -1796,9 +1874,12 @@
           acao: 'salvarPerfilPareceristaGoogle',
           idToken: googleIdToken,
           nome: document.getElementById('par-cad-nome').value.trim(),
+          titulacao: document.getElementById('par-cad-titulacao').value,
           afiliacao: document.getElementById('par-cad-afil').value.trim(),
+          emailContato: document.getElementById('par-cad-email-contato').value.trim(),
+          lattesUrl: document.getElementById('par-cad-lattes').value.trim(),
           areas: areasSel.join(', ')
-        }, 'Salvando cadastro...', 'Registrando suas áreas de avaliação...');
+        }, 'Salvando cadastro...', 'Registrando seu perfil e áreas de avaliação...');
         alert(res.mensagem);
         await recarregarSessaoGoogle();
       } catch (err) {
@@ -2233,20 +2314,44 @@
       URL.revokeObjectURL(url);
     }
 
-    function renderizarTabelaPareceristas() {
-      const tbody = document.getElementById('tbody-pareceristas');
+    function filtrarPareceristasAtuais() {
       const st = document.getElementById('filtro-status-par').value;
+      const area = document.getElementById('filtro-area-par')?.value || 'TODOS';
+      const tit = document.getElementById('filtro-titulacao-par')?.value || 'TODOS';
       const q = document.getElementById('busca-par').value.trim().toLowerCase();
-      const lista = dadosEditorCache.pareceristas.filter(p => {
+      return dadosEditorCache.pareceristas.filter(p => {
         if (st !== 'TODOS' && p.status !== st) return false;
-        if (q && !`${p.nome} ${p.email} ${p.areas} ${p.afiliacao}`.toLowerCase().includes(q)) return false;
+        if (area !== 'TODOS') {
+          const arrAreas = String(p.areas || '').split(/[,;]+/).map(s => s.trim().toLowerCase());
+          if (!arrAreas.includes(area.toLowerCase())) return false;
+        }
+        if (tit !== 'TODOS') {
+          if (tit === 'SEM_TITULACAO' && String(p.titulacao || '').trim() !== '') return false;
+          if (tit !== 'SEM_TITULACAO' && String(p.titulacao || '').trim() !== tit) return false;
+        }
+        if (q && !`${p.nome} ${p.email} ${p.emailContato} ${p.titulacao} ${p.areas} ${p.afiliacao}`.toLowerCase().includes(q)) return false;
         return true;
       });
-      if (lista.length === 0) { tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Nenhum parecerista encontrado.</td></tr>'; return; }
+    }
+
+    function renderizarTabelaPareceristas() {
+      const tbody = document.getElementById('tbody-pareceristas');
+      const lista = filtrarPareceristasAtuais();
+      const cnt = document.getElementById('contador-pareceristas');
+      if (cnt) cnt.textContent = `(${lista.length} encontrado(s))`;
+      if (lista.length === 0) { tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Nenhum parecerista encontrado para os filtros selecionados.</td></tr>'; return; }
       tbody.innerHTML = lista.map(p => `
         <tr>
-          <td><strong>${escHTML(p.nome)}</strong><br><span class="sub-meta">${escHTML(p.email)}</span></td>
-          <td>${escHTML(p.afiliacao || '—')}</td>
+          <td>
+            <strong>${escHTML(p.nome)}</strong><br>
+            <span class="sub-meta">Google: ${escHTML(p.email)}</span>
+            ${p.emailContato && p.emailContato !== p.email ? `<br><span class="sub-meta">Contato: ${escHTML(p.emailContato)}</span>` : ''}
+            ${p.lattesUrl ? `<br><a href="${escHTML(p.lattesUrl)}" target="_blank" rel="noopener" style="font-size:0.8rem;color:var(--blue-inst);font-weight:600;">🔗 Currículo Lattes</a>` : ''}
+          </td>
+          <td>
+            <strong>${escHTML(p.titulacao || 'Não informada')}</strong><br>
+            <span class="sub-meta">${escHTML(p.afiliacao || '—')}</span>
+          </td>
           <td>${escHTML(p.areas || 'Sem área definida')}</td>
           <td><span class="badge ${classeBadgeStatus(p.status)}">${escHTML(p.status)}</span></td>
           <td>${p.totalAvaliacoes} aval.<br><span class="sub-meta">Últ.: ${escHTML(p.ultimoConvite || 'Nunca')}</span></td>
@@ -2261,6 +2366,28 @@
         </tr>`).join('');
     }
 
+    function exportarPareceristasCSV() {
+      const lista = filtrarPareceristasAtuais();
+      if (lista.length === 0) { alert('Não há pareceristas para exportar.'); return; }
+      const cab = ['ID', 'Nome', 'Titulacao', 'Afiliacao', 'Email Google', 'Email Contato', 'Lattes', 'Areas Tematicas', 'Status', 'Total Avaliacoes', 'Data Cadastro'];
+      const csvCell = (v) => '"' + String(v || '').replace(/"/g, '""').replace(/?
+/g, ' ') + '"';
+      const linhas = [cab.map(csvCell).join(';')];
+      lista.forEach(p => {
+        linhas.push([p.id, p.nome, p.titulacao, p.afiliacao, p.email, p.emailContato, p.lattesUrl, p.areas, p.status, p.totalAvaliacoes, p.dataCadastro].map(csvCell).join(';'));
+      });
+      const blob = new Blob(['﻿' + linhas.join('
+')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `pareceristas_nexosfera_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
     function editarParecerista(id) {
       const p = dadosEditorCache.pareceristas.find(x => String(x.id) === String(id));
       if (!p) return;
@@ -2268,7 +2395,10 @@
       document.getElementById('ed-par-id').value = p.id;
       document.getElementById('ed-par-nome').value = p.nome;
       document.getElementById('ed-par-email').value = p.email;
+      document.getElementById('ed-par-email-contato').value = p.emailContato || p.email || '';
+      document.getElementById('ed-par-titulacao').value = p.titulacao || '';
       document.getElementById('ed-par-afil').value = p.afiliacao || '';
+      document.getElementById('ed-par-lattes').value = p.lattesUrl || '';
       const arr = String(p.areas || '').split(/[,;]+/).map(s => s.trim());
       document.querySelectorAll('input[name="ed-par-area"]').forEach(chk => { chk.checked = arr.includes(chk.value); });
     }
@@ -2289,7 +2419,10 @@
           id: document.getElementById('ed-par-id').value,
           nome: document.getElementById('ed-par-nome').value.trim(),
           email: document.getElementById('ed-par-email').value.trim(),
+          emailContato: document.getElementById('ed-par-email-contato').value.trim(),
+          titulacao: document.getElementById('ed-par-titulacao').value,
           afiliacao: document.getElementById('ed-par-afil').value.trim(),
+          lattesUrl: document.getElementById('ed-par-lattes').value.trim(),
           areas: areasSel.join(', ')
         }, 'Salvando parecerista...', 'Atualizando planilha...');
         alert(res.mensagem);
