@@ -2370,14 +2370,12 @@
       const lista = filtrarPareceristasAtuais();
       if (lista.length === 0) { alert('Não há pareceristas para exportar.'); return; }
       const cab = ['ID', 'Nome', 'Titulacao', 'Afiliacao', 'Email Google', 'Email Contato', 'Lattes', 'Areas Tematicas', 'Status', 'Total Avaliacoes', 'Data Cadastro'];
-      const csvCell = (v) => '"' + String(v || '').replace(/"/g, '""').replace(/?
-/g, ' ') + '"';
+      const csvCell = (v) => '"' + String(v || '').replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"';
       const linhas = [cab.map(csvCell).join(';')];
       lista.forEach(p => {
         linhas.push([p.id, p.nome, p.titulacao, p.afiliacao, p.email, p.emailContato, p.lattesUrl, p.areas, p.status, p.totalAvaliacoes, p.dataCadastro].map(csvCell).join(';'));
       });
-      const blob = new Blob(['﻿' + linhas.join('
-')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['\uFEFF' + linhas.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
